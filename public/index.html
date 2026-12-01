@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Maxtech Innovate — make good work happen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tailwind.css">
+  <link rel="stylesheet" href="/styles.css?v=admin-delete-1">
+</head>
+<body class="min-h-screen bg-[#f7f8fc] text-slate-900">
+  <div id="toast" class="toast hidden" role="status"></div>
+  <div id="auth-screen" class="min-h-screen">
+    <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 lg:px-8">
+      <a href="/" class="brand flex items-center gap-2.5" aria-label="Maxtech Innovate home">
+        <img class="brand-logo" src="/logo.jpeg" alt="">
+        <span class="font-display text-xl font-extrabold tracking-tight">Maxtech Innovate</span>
+      </a>
+      <nav class="landing-header-nav" aria-label="Explore Maxtech Innovate">
+        <a href="#roles">Who it’s for</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <button data-open-register type="button">Get started <span aria-hidden="true">→</span></button>
+      </nav>
+    </header>
+    <main class="mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8 lg:pb-20">
+      <section class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Ideas meet the people who build them</div>
+        <h1 class="font-display mt-6 max-w-xl text-5xl font-extrabold leading-[1.08] tracking-[-.05em] sm:text-6xl">Build something <span class="text-[#6755e8]">good.</span><br>Learn something<br>new.</h1>
+        <p class="mt-6 max-w-lg text-lg leading-8 text-slate-500">A home for ambitious ideas, thoughtful programmers, and curious learners. Find your people and make progress together.</p>
+        <div class="mt-9 flex flex-wrap gap-3 text-sm font-semibold text-slate-600">
+          <span class="feature-chip"><span>✦</span> Real client projects</span>
+          <span class="feature-chip"><span>↗</span> Work that matters</span>
+          <span class="feature-chip"><span>⌘</span> Learn by doing</span>
+        </div>
+        <div class="mt-14 hidden items-center gap-4 lg:flex">
+          <div class="avatar-stack"><span class="avatar a1">J</span><span class="avatar a2">M</span><span class="avatar a3">A</span><span class="avatar a4">K</span></div>
+          <p class="text-sm leading-6 text-slate-500"><strong class="text-slate-800">One community, three paths.</strong><br>Bring an idea, build it, or learn along the way.</p>
+        </div>
+      </section>
+      <section class="auth-card">
+        <div id="auth-tabs" class="mb-7 flex rounded-xl bg-slate-100 p-1" role="tablist">
+          <button class="auth-tab active" data-tab="login" role="tab">Log in</button>
+          <button class="auth-tab" data-tab="register" role="tab">Create account</button>
+        </div>
+        <div id="login-panel">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight">Welcome back</h2>
+          <p class="mt-1 text-sm text-slate-500">Pick up where you left off.</p>
+          <form id="login-form" class="mt-6 space-y-4">
+            <label class="field-label">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label class="field-label">Password<input name="password" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+            <button class="primary-button w-full" type="submit">Log in <span>→</span></button>
+          </form>
+          <button id="forgot-password-link" class="mt-4 text-sm font-bold text-violet-700 hover:text-violet-900" type="button">Forgot password?</button>
+        </div>
+        <div id="register-panel" class="hidden">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight">Find your place</h2>
+          <p class="mt-1 text-sm text-slate-500">Create an account to get started.</p>
+          <form id="register-form" class="mt-5 space-y-3">
+            <label class="field-label">Your name<input name="name" autocomplete="name" placeholder="Alex Morgan" maxlength="80" required></label>
+            <label class="field-label">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label class="field-label">Password<input name="password" type="password" autocomplete="new-password" placeholder="At least 12 characters" minlength="12" required></label>
+            <label class="field-label">I’m here to
+              <select name="role" required>
+                <option value="client">Bring a project idea</option>
+                <option value="programmer">Build projects</option>
+                <option value="learner">Learn programming or cybersecurity</option>
+              </select>
+            </label>
+            <div id="profile-fields" class="hidden space-y-3">
+              <label class="field-label">A little about you<textarea name="bio" rows="2" maxlength="500" placeholder="What are you interested in?"></textarea></label>
+              <label class="field-label">Skills, separated by commas<input name="skills" maxlength="200" placeholder="React, UI design, Python"></label>
+            </div>
+            <button class="primary-button mt-1 w-full" type="submit">Create account <span>→</span></button>
+          </form>
+        </div>
+        <div id="forgot-panel" class="hidden">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight">Reset your password</h2>
+          <p class="mt-1 text-sm text-slate-500">We’ll email a secure reset link if the account exists.</p>
+          <form id="forgot-form" class="mt-6 space-y-4">
+            <label class="field-label">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <button class="primary-button w-full" type="submit">Send reset link <span>→</span></button>
+          </form>
+          <button class="auth-back-link" data-auth-back type="button">← Back to login</button>
+        </div>
+        <div id="reset-panel" class="hidden">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight">Choose a new password</h2>
+          <form id="reset-form" class="mt-6 space-y-4">
+            <label class="field-label">New password<input name="password" type="password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters" required></label>
+            <label class="field-label">Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Enter it again" required></label>
+            <button class="primary-button w-full" type="submit">Update password <span>→</span></button>
+          </form>
+          <button class="auth-back-link" data-auth-back type="button">← Back to login</button>
+        </div>
+        <div id="verify-panel" class="hidden">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight">Check your inbox</h2>
+          <p id="verify-message" class="mt-2 text-sm leading-6 text-slate-500"></p>
+          <form id="resend-verification-form" class="mt-5 space-y-3">
+            <label class="field-label">Email address<input name="email" type="email" autocomplete="email" required></label>
+            <button class="primary-button w-full" type="submit">Resend verification email</button>
+          </form>
+          <button class="auth-back-link" data-auth-back type="button">← Back to login</button>
+        </div>
+        <p class="mt-5 text-center text-xs leading-5 text-slate-400">By continuing, you agree to use Maxtech Innovate respectfully and keep project conversations on-platform.</p>
+      </section>
+    </main>
+    <div class="landing-more">
+      <section id="roles" class="landing-section">
+        <div class="landing-container">
+          <div class="landing-section-heading">
+            <span class="section-kicker">One community, three paths</span>
+            <h2 class="font-display">Bring an idea. Build a solution. Learn what’s next.</h2>
+            <p>Maxtech Innovate helps people with different goals find a practical next step—and the people to take it with.</p>
+          </div>
+          <div class="landing-role-grid">
+            <article class="landing-role-card role-client">
+              <span class="landing-icon" aria-hidden="true">✦</span>
+              <span class="landing-card-kicker">For clients</span>
+              <h3>Turn your idea into real work</h3>
+              <p>Describe the problem, find interested programmers, and work together from kickoff to delivery.</p>
+              <button data-open-register data-role="client" type="button">Post a project <span aria-hidden="true">→</span></button>
+            </article>
+            <article class="landing-role-card role-programmer">
+              <span class="landing-icon" aria-hidden="true">&lt;/&gt;</span>
+              <span class="landing-card-kicker">For programmers</span>
+              <h3>Find projects worth building</h3>
+              <p>Discover opportunities, share your portfolio, and collaborate directly with clients.</p>
+              <button data-open-register data-role="programmer" type="button">Explore projects <span aria-hidden="true">→</span></button>
+            </article>
+            <article class="landing-role-card role-learner">
+              <span class="landing-icon" aria-hidden="true">⌘</span>
+              <span class="landing-card-kicker">For learners</span>
+              <h3>Make learning part of the journey</h3>
+              <p>Explore programming and cybersecurity resources, ask questions, and learn alongside builders.</p>
+              <button data-open-register data-role="learner" type="button">Start learning <span aria-hidden="true">→</span></button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="landing-section landing-section-tinted">
+        <div class="landing-container">
+          <div class="landing-section-heading">
+            <span class="section-kicker">More than a project board</span>
+            <h2 class="font-display">Everything you need to keep moving.</h2>
+            <p>Plan the work, keep conversations in one place, and make progress visible.</p>
+          </div>
+          <div class="landing-feature-grid">
+            <article class="landing-feature-card"><span aria-hidden="true">↗</span><div><h3>Project discovery</h3><p>Browse opportunities by category, find a good fit, and express interest.</p></div></article>
+            <article class="landing-feature-card"><span aria-hidden="true">◉</span><div><h3>Private collaboration</h3><p>Use project chat and voice calls to discuss details with your match.</p></div></article>
+            <article class="landing-feature-card"><span aria-hidden="true">▧</span><div><h3>Community feed</h3><p>Share progress, images, project links, questions, and helpful feedback.</p></div></article>
+            <article class="landing-feature-card"><span aria-hidden="true">✓</span><div><h3>Milestones and reviews</h3><p>Track delivery steps together and recognize completed work.</p></div></article>
+            <article class="landing-feature-card"><span aria-hidden="true">⌕</span><div><h3>Profiles that show your work</h3><p>Highlight your skills, portfolio, project activity, and client reviews.</p></div></article>
+            <article class="landing-feature-card"><span aria-hidden="true">✧</span><div><h3>Learning resources</h3><p>Find curated starting points for programming and cybersecurity.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="landing-section">
+        <div class="landing-container">
+          <div class="landing-section-heading">
+            <span class="section-kicker">A simple way forward</span>
+            <h2 class="font-display">From first idea to finished work.</h2>
+          </div>
+          <div class="landing-steps">
+            <article><span class="landing-step-number">01</span><h3>Share what you need</h3><p>Post a project, share what you’re building, or tell the community what you want to learn.</p></article>
+            <article><span class="landing-step-number">02</span><h3>Meet the right people</h3><p>Explore projects and profiles, express interest, and start a focused collaboration.</p></article>
+            <article><span class="landing-step-number">03</span><h3>Make progress together</h3><p>Chat, plan milestones, share updates, and celebrate the work you complete.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-bottom-cta">
+        <div class="landing-container landing-cta-inner">
+          <div><span class="section-kicker !text-white/70">Your next step starts here</span><h2 class="font-display">Ready to make something happen?</h2><p>Join Maxtech Innovate and find your place in the community.</p></div>
+          <button data-open-register type="button">Create your account <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <footer class="landing-footer"><a href="/" class="brand flex items-center gap-2.5"><img class="brand-logo" src="/logo.jpeg" alt=""><span class="font-display font-extrabold">Maxtech Innovate</span></a><span>Ideas, people, and progress—together.</span></footer>
+    </div>
+  </div>
+
+  <div id="app-screen" class="hidden min-h-screen">
+    <header class="app-header sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+      <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
+        <a href="/" class="brand flex items-center gap-2.5"><img class="brand-logo" src="/logo.jpeg" alt=""><span class="font-display text-xl font-extrabold tracking-tight">Maxtech Innovate</span></a>
+        <nav class="hidden items-center gap-1 md:flex" id="desktop-nav"></nav>
+        <div class="flex items-center gap-3">
+          <div class="hidden text-right sm:block"><div id="header-name" class="text-sm font-bold"></div><div id="header-role" class="text-xs capitalize text-slate-400"></div></div>
+          <button id="logout-button" class="quiet-button" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+    <main class="mx-auto max-w-7xl px-5 pb-16 pt-9 lg:px-8">
+      <div id="main-content"></div>
+    </main>
+    <nav id="mobile-nav" class="mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-2 py-2 backdrop-blur md:hidden"></nav>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js?v=admin-delete-1"></script>
+</body>
+</html>

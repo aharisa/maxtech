@@ -1,0 +1,30 @@
+{
+  "name": "maxtech-innovate-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maxtech Innovate: a role-based project marketplace and learning hub MVP",
+  "main": "server.js",
+  "scripts": {
+    "build:css": "tailwindcss -c ./tailwind.config.js -i ./tailwind.input.css -o ./public/tailwind.css --minify",
+    "prestart": "npm run build:css",
+    "predev": "npm run build:css",
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
